@@ -1,0 +1,1028 @@
+/* =========================================
+   VARIABLES Y RESET BASE (MOBILE-FIRST)
+   ========================================= */
+:root {
+  --color-primary: #1F5B6B;
+  --color-primary-dark: #16434F;
+  --color-accent: #F2B705;
+  --color-accent-dark: #D9A304;
+  --color-bg: #F7F9FA;
+  --color-surface: #FFFFFF;
+  --color-text: #1E293B;
+  --color-muted: #5A6A7E;
+  --color-border: #E2E8F0;
+  --color-danger: #DC2626;
+  --color-success: #15803D;
+
+  --font-main: 'Poppins', sans-serif;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 8px 24px rgba(31, 91, 107, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  /* Espacio inferior en móvil para barra fija y botón Reservar */
+  padding-bottom: 130px;
+}
+
+img, svg {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* =========================================
+   CONTENEDORES Y TIPOGRAFÍA
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+.section-alt {
+  background-color: #EEF3F6;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.section-header p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(31, 91, 107, 0.12);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   BOTONES REDONDEADOS Y TARJETAS SUAVES
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #1A202C;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-dark);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: rgba(31, 91, 107, 0.08);
+}
+
+.btn-danger-outline {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: transparent;
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================
+   NAVEGACIÓN SUPERIOR (OCULTA EN MÓVIL < 768px)
+   ========================================= */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+.desktop-nav {
+  display: none;
+}
+
+/* =========================================
+   1. HERO / INICIO
+   ========================================= */
+.hero-section {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.hero-text h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-hours {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--color-accent);
+}
+
+.hero-card {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 1.75rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-card h3 {
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.species-summary li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+
+.small-note {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* =========================================
+   2. SERVICIOS DISPONIBLES (BUSCADOR + FILTROS)
+   ========================================= */
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  background-color: var(--color-surface);
+}
+
+.search-bar input:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+/* Filtros CSS puros mediante radio inputs */
+.filter-radio {
+  display: none;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.pill {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#filtro-todos:checked ~ .filter-pills label[for="filtro-todos"],
+#filtro-alta:checked ~ .filter-pills label[for="filtro-alta"],
+#filtro-preventivo:checked ~ .filter-pills label[for="filtro-preventivo"],
+#filtro-estetica:checked ~ .filter-pills label[for="filtro-estetica"] {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+/* Lógica de filtrado de tarjetas */
+#filtro-alta:checked ~ .services-grid .service-card:not(.cat-alta),
+#filtro-preventivo:checked ~ .services-grid .service-card:not(.cat-preventivo),
+#filtro-estetica:checked ~ .services-grid .service-card:not(.cat-estetica) {
+  display: none;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(31, 91, 107, 0.1);
+  color: var(--color-primary);
+}
+
+.tag-hot {
+  background-color: rgba(242, 183, 5, 0.25);
+  color: #7C5C00;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.service-card h3 {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.service-card .meta {
+  font-size: 0.82rem;
+  color: var(--color-primary);
+}
+
+/* =========================================
+   3. AGENDAR CITA (FLUJO PRINCIPAL)
+   ========================================= */
+.booking-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.booking-step {
+  border: none;
+  margin-bottom: 2rem;
+}
+
+.booking-step legend {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: #1A202C;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.option-tile {
+  position: relative;
+  cursor: pointer;
+}
+
+.option-tile input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tile-content {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg);
+  transition: all 0.2s ease;
+}
+
+.pet-emoji {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.option-tile input:checked + .tile-content {
+  border-color: var(--color-primary);
+  background-color: rgba(31, 91, 107, 0.08);
+}
+
+.date-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.date-row label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.date-row input {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-main);
+  max-width: 240px;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.slot-pill {
+  cursor: pointer;
+}
+
+.slot-pill input {
+  display: none;
+}
+
+.slot-pill span {
+  display: block;
+  text-align: center;
+  padding: 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 500;
+  background-color: var(--color-bg);
+}
+
+.slot-pill input:checked + span {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+/* Confirmación Reserva Exitosa con :target */
+.success-banner {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background-color: #DCFCE7;
+  border: 1px solid #86EFAC;
+  color: #14532D;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.success-banner:target {
+  display: flex;
+}
+
+.success-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   4. CAMPAÑAS DE ESTERILIZACIÓN
+   ========================================= */
+.campaign-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.campaign-info h3,
+.campaign-form h3 {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.campaign-details li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.92rem;
+}
+
+.campaign-note {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background-color: rgba(242, 183, 5, 0.18);
+  font-size: 0.85rem;
+  color: #5C4400;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  background-color: var(--color-bg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.inline-feedback {
+  display: none;
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background-color: #DCFCE7;
+  color: #14532D;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.inline-feedback:target {
+  display: block;
+}
+
+/* =========================================
+   5. PERFIL Y MIS RESERVAS
+   ========================================= */
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.profile-card {
+  text-align: center;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+}
+
+.profile-tag {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 1rem;
+}
+
+.pet-list {
+  text-align: left;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.85rem;
+}
+
+.pet-list li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reservations-list h3 {
+  color: var(--color-primary);
+}
+
+.reservation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.res-info h4 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.res-info p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.res-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+/* Recordatorio toggle sin JS */
+.hidden-check {
+  display: none;
+}
+
+.btn-reminder .text-on {
+  display: none;
+}
+
+.hidden-check:checked + .btn-reminder {
+  background-color: #DCFCE7;
+  color: #14532D;
+  border-color: #86EFAC;
+}
+
+.hidden-check:checked + .btn-reminder .text-off {
+  display: none;
+}
+
+.hidden-check:checked + .btn-reminder .text-on {
+  display: inline;
+}
+
+/* Cancelación de reserva con <details> */
+.cancel-box summary {
+  list-style: none;
+}
+
+.cancel-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.cancel-confirm {
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  font-size: 0.85rem;
+}
+
+.cancel-confirm p {
+  margin-bottom: 0.5rem;
+  color: #991B1B;
+}
+
+.cancel-banner {
+  display: none;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.9rem;
+}
+
+.cancel-banner:target {
+  display: block;
+}
+
+/* =========================================
+   6, 7, 8. NOSOTROS, SOPORTE Y CONTACTO
+   ========================================= */
+.about-grid,
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.about-grid h2,
+.contact-info h2 {
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--color-primary);
+}
+
+.stat-card span {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item summary {
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin-top: 0.65rem;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.contact-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   FOOTER Y COMPONENTES FIJOS DE MÓVIL (< 768px)
+   ========================================= */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* Botón "Reservar" fijo abajo encima de la barra móvil */
+.mobile-fab-reservar {
+  position: fixed;
+  bottom: 76px;
+  right: 16px;
+  z-index: 950;
+  background-color: var(--color-accent);
+  color: #1A202C;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Barra inferior fija con 4 pestañas en móvil */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 64px;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  box-shadow: 0 -4px 16px rgba(31, 91, 107, 0.08);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  height: 100%;
+}
+
+.bottom-nav-item.active-tab,
+.bottom-nav-item:hover {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* =========================================
+   MEDIA QUERY: TABLET (min-width: 768px)
+   Reemplaza barra móvil por menú superior y ajusta columnas
+   ========================================= */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  /* Ocultar barra inferior móvil y botón flotante "Reservar" */
+  .mobile-bottom-nav,
+  .mobile-fab-reservar {
+    display: none;
+  }
+
+  /* Mostrar menú superior fijo en web */
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .desktop-nav a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: color 0.2s ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--color-primary);
+  }
+
+  .desktop-nav .nav-highlight {
+    background-color: var(--color-accent);
+    color: #1A202C;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+  }
+
+  .search-bar {
+    flex-direction: row;
+  }
+
+  .cards-grid,
+  .options-grid,
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .reservation-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   MEDIA QUERY: ESCRITORIO (min-width: 1024px)
+   Distribución amplia de columnas y espacios
+   ========================================= */
+@media (min-width: 1024px) {
+  .desktop-nav {
+    gap: 1.35rem;
+  }
+
+  .desktop-nav a {
+    font-size: 0.9rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.3fr 0.9fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero-text h1 {
+    font-size: 2.55rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .options-grid.pet-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .campaign-layout {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+
+  .profile-layout {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+}
